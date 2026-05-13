@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>案件資料｜GLP-1オンラインダイエット外来</title>
+<style>
+  :root {
+    --primary: #1a1a2e;
+    --accent: #e94560;
+    --accent-light: #ff6b81;
+    --bg: #f8f9fa;
+    --card: #ffffff;
+    --text: #2d3436;
+    --text-light: #636e72;
+    --border: #dfe6e9;
+    --green: #00b894;
+    --orange: #fdcb6e;
+    --red: #e17055;
+    --blue: #0984e3;
+    --purple: #6c5ce7;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Helvetica Neue', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 24px 20px; }
+
+  /* ヘッダー */
+  .header {
+    background: linear-gradient(135deg, var(--primary) 0%, #16213e 100%);
+    color: #fff;
+    padding: 40px 0 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 300px;
+    height: 300px;
+    background: rgba(233,69,96,0.15);
+    border-radius: 50%;
+  }
+  .header .container { position: relative; z-index: 1; }
+  .header-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+  .header h1 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .header-sub { font-size: 14px; opacity: 0.75; }
+  .header-meta {
+    margin-top: 20px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .header-meta-item { font-size: 13px; opacity: 0.85; }
+  .header-meta-item span { font-weight: 700; color: var(--accent-light); }
+
+  /* ナビ */
+  .nav {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .nav-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-inner a {
+    display: block;
+    padding: 12px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-light);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav-inner a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* セクション共通 */
+  .section { margin-top: 32px; }
+  .section-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--primary);
+    border-left: 4px solid var(--accent);
+    padding-left: 12px;
+    margin-bottom: 16px;
+  }
+
+  /* カード */
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    margin-bottom: 16px;
+  }
+
+  /* KPIグリッド */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .kpi-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border-top: 3px solid var(--accent);
+  }
+  .kpi-label {
+    font-size: 11px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .kpi-value {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.2;
+  }
+  .kpi-value small { font-size: 14px; font-weight: 400; color: var(--text-light); }
+  .kpi-note { font-size: 11px; color: var(--text-light); margin-top: 4px; }
+
+  /* テーブル */
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table th {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+    text-align: left;
+    padding: 10px 14px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+  table th:first-child { border-radius: 8px 0 0 0; }
+  table th:last-child { border-radius: 0 8px 0 0; }
+  table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table tr:nth-child(even) { background: #f8f9fa; }
+
+  /* タグ */
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin: 2px 4px 2px 0;
+  }
+  .tag-ok { background: #d4edda; color: #155724; }
+  .tag-ng { background: #f8d7da; color: #721c24; }
+  .tag-warn { background: #fff3cd; color: #856404; }
+  .tag-info { background: #d1ecf1; color: #0c5460; }
+  .tag-hot { background: #e94560; color: #fff; }
+
+  /* 配信チャネル表 */
+  .channel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+  }
+  .channel-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .channel-item.ok { border-color: var(--green); background: #f0fff4; }
+  .channel-item.ng { border-color: var(--red); background: #fff5f5; opacity: 0.7; }
+  .channel-item.cond { border-color: var(--orange); background: #fffbf0; }
+  .channel-status {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--text-light);
+    margin-top: 4px;
+  }
+
+  /* フロー */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .flow-step {
+    background: var(--primary);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    min-width: 120px;
+  }
+  .flow-arrow {
+    font-size: 20px;
+    color: var(--accent);
+    padding: 0 6px;
+    font-weight: 700;
+  }
+
+  /* 収益シミュレーション */
+  .sim-table td:nth-child(2),
+  .sim-table td:nth-child(3),
+  .sim-table td:nth-child(4) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .sim-table tr.highlight td {
+    background: #fff3cd;
+    font-weight: 700;
+  }
+
+  /* バーチャート */
+  .bar-chart { margin-top: 12px; }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .bar-label {
+    width: 80px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: right;
+    padding-right: 10px;
+    flex-shrink: 0;
+  }
+  .bar-track {
+    flex: 1;
+    background: #eee;
+    border-radius: 6px;
+    height: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    transition: width 0.6s ease;
+  }
+
+  /* 訴求カード */
+  .appeal-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    position: relative;
+    transition: box-shadow 0.2s;
+  }
+  .appeal-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+  .appeal-card.hot { border-left: 4px solid var(--accent); }
+  .appeal-card.safe { border-left: 4px solid var(--green); }
+  .appeal-rank {
+    position: absolute;
+    top: -8px;
+    left: 16px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: 10px;
+  }
+  .appeal-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  .appeal-copy {
+    background: #f8f9fa;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 8px 0;
+    border-left: 3px solid var(--accent);
+  }
+  .appeal-note {
+    font-size: 12px;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+  .appeal-annotation {
+    font-size: 11px;
+    color: #999;
+    margin-top: 6px;
+    padding: 6px 10px;
+    background: #fafafa;
+    border-radius: 4px;
+  }
+
+  /* OK/NG表 */
+  .okng-table td:first-child {
+    width: 50px;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  /* 注意事項 */
+  .notice {
+    background: #fff5f5;
+    border: 1px solid #fed7d7;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 13px;
+    color: #c53030;
+    line-height: 1.8;
+  }
+  .notice-title { font-weight: 700; margin-bottom: 6px; font-size: 14px; }
+
+  /* LP分析 */
+  .lp-insight {
+    background: linear-gradient(135deg, #f8f9fa, #e8f4fd);
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 13px;
+    margin-bottom: 10px;
+    border-left: 3px solid var(--blue);
+  }
+  .lp-insight-title { font-weight: 700; color: var(--blue); margin-bottom: 4px; }
+
+  /* 記事分析 */
+  .article-box {
+    background: linear-gradient(135deg, #f0f0ff, #e8f4fd);
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 13px;
+    margin-bottom: 10px;
+    border-left: 3px solid var(--purple);
+  }
+  .article-box-title { font-weight: 700; color: var(--purple); margin-bottom: 4px; }
+
+  /* フッター */
+  .footer {
+    text-align: center;
+    padding: 32px 0 16px;
+    font-size: 11px;
+    color: var(--text-light);
+  }
+
+  /* コメント機能 */
+  .comment-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(233,69,96,0.4);
+    z-index: 1000;
+    transition: transform 0.2s;
+  }
+  .comment-toggle:hover { transform: scale(1.1); }
+  .comment-panel {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 320px;
+    max-height: 400px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    z-index: 999;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .comment-panel.open { display: flex; }
+  .comment-panel-header {
+    background: var(--primary);
+    color: #fff;
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .comment-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    max-height: 260px;
+  }
+  .comment-item {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    position: relative;
+  }
+  .comment-item .del-btn {
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .comment-input-area {
+    border-top: 1px solid var(--border);
+    padding: 10px 12px;
+    display: flex;
+    gap: 8px;
+  }
+  .comment-input-area input {
+    flex: 1;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+    outline: none;
+  }
+  .comment-input-area button {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  @media (max-width: 600px) {
+    .kpi-grid { grid-template-columns: 1fr 1fr; }
+    .header h1 { font-size: 22px; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+    .comment-panel { width: calc(100vw - 40px); right: 20px; }
+    .nav-inner a { padding: 10px 12px; font-size: 11px; }
+  }
+
+  @media print {
+    .comment-toggle, .comment-panel, .nav { display: none !important; }
+    .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .kpi-card { border-top-color: #333 !important; }
+    .section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ヘッダー -->
+<div class="header">
+  <div class="container">
+    <span class="header-badge">EYAN 案件資料 / CONFIDENTIAL</span>
+    <h1>GLP-1オンラインダイエット外来</h1>
+    <div class="header-sub">一般社団法人 徳志会｜マンジャロ（チルゼパチド）オンライン処方</div>
+    <div class="header-meta">
+      <div class="header-meta-item">作成日：<span>2026年5月13日</span></div>
+      <div class="header-meta-item">成果地点：<span>決済完了</span></div>
+      <div class="header-meta-item">承認：<span>全承認（不正除く）</span></div>
+      <div class="header-meta-item">オファー：<span>縛り無しLP</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ナビ -->
+<div class="nav">
+  <div class="nav-inner">
+    <a href="#kpi">数値</a>
+    <a href="#overview">概要</a>
+    <a href="#channel">配信可否</a>
+    <a href="#appeal">好調訴求</a>
+    <a href="#okng">OK/NG表現</a>
+    <a href="#article">参考記事・CR</a>
+    <a href="#tracking">連携</a>
+    <a href="#flow">CV導線</a>
+    <a href="#sim">収益</a>
+    <a href="#market">市場</a>
+    <a href="#notice">注意事項</a>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- KPI -->
+  <div class="section" id="kpi">
+    <div class="section-title">主要数値</div>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">成果単価</div>
+        <div class="kpi-value">18,000<small>円（税抜）</small></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">初回購入価格</div>
+        <div class="kpi-value">12,000<small>円（税込）</small></div>
+        <div class="kpi-note">4本 / 縛り無し / 送料無料</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">獲得上限（初月）</div>
+        <div class="kpi-value">1,000<small>〜</small>2,000<small>件</small></div>
+        <div class="kpi-note">F2基準クリアで5,000〜10,000件</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">月間獲得実績</div>
+        <div class="kpi-value">1,000<small>件/月</small></div>
+        <div class="kpi-note">好調媒体：Meta / TikTok</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 案件概要 -->
+  <div class="section" id="overview">
+    <div class="section-title">案件概要</div>
+    <div class="card">
+      <table>
+        <tr><th style="width:180px">項目</th><th>内容</th></tr>
+        <tr><td>商材</td><td>マンジャロ（GLP-1/GIP受容体作動薬・チルゼパチド）オンライン診療チケット</td></tr>
+        <tr><td>広告主</td><td>一般社団法人 徳志会（あしたのクリニック）</td></tr>
+        <tr><td>LP</td><td><a href="https://tokushikai.shop/lp?u=amazonpay-ccaccnem" target="_blank">https://tokushikai.shop/lp?u=amazonpay-ccaccnem</a></td></tr>
+        <tr><td>成果地点</td><td>決済完了 ※導線：決済完了 → 問診 → ビデオ診察 → 発送</td></tr>
+        <tr><td>成果単価</td><td>18,000円（税抜）</td></tr>
+        <tr><td>初回価格</td><td>12,000円（税込）/ 4本 ※初回送料無料</td></tr>
+        <tr><td>2回目以降</td><td>24,800円（税込）+ 送料1,100円 / 25日毎</td></tr>
+        <tr><td>定期縛り</td><td>無し（いつでも解約OK）</td></tr>
+        <tr><td>承認タイミング</td><td>月末一括</td></tr>
+        <tr><td>否認条件</td><td>テスト・いたずら・不正注文のみ（実質全承認）</td></tr>
+        <tr><td>支払いサイクル</td><td>月末締め翌月末払い</td></tr>
+        <tr><td>CRチェック</td><td>無し（事前or事後提出推奨。修正依頼時は連絡あり）</td></tr>
+        <tr><td>素材提供</td><td>無し（自作）</td></tr>
+      </table>
+    </div>
+    <div class="card" style="background: #fffbf0; border: 1px solid var(--orange);">
+      <strong style="color: #856404;">重要：サービスの正確な定義</strong>
+      <p style="font-size: 13px; margin-top: 8px;">
+        本サービスは「マンジャロ（お薬）の販売」ではなく、<strong>「定期診察チケットの販売」</strong>。
+        チケット購入後、問診票提出 → 医師のビデオ診察完了 → 処方・発送の流れ。<br>
+        問診票未提出の場合：お薬は発送されないが、チケット代金の返金は不可。<br>
+        医師が処方不適切と判断した場合：キャンセル・返金。
+      </p>
+    </div>
+  </div>
+
+  <!-- 配信チャネル可否 -->
+  <div class="section" id="channel">
+    <div class="section-title">配信チャネル可否</div>
+    <div class="card">
+      <div class="channel-grid">
+        <div class="channel-item ok">
+          Meta広告
+          <span class="channel-status">配信可（好調 / CVR4〜5%実績）</span>
+        </div>
+        <div class="channel-item ok">
+          TikTok広告
+          <span class="channel-status">配信可（好調）</span>
+        </div>
+        <div class="channel-item cond">
+          Googleリスティング
+          <span class="channel-status">クッションページ有で可</span>
+        </div>
+        <div class="channel-item cond">
+          Yahoo!リスティング
+          <span class="channel-status">クッションページ有で可</span>
+        </div>
+        <div class="channel-item ok">
+          GDN / YDA
+          <span class="channel-status">配信可</span>
+        </div>
+        <div class="channel-item ok">
+          LINE広告
+          <span class="channel-status">配信可</span>
+        </div>
+        <div class="channel-item ok">
+          その他DSP等
+          <span class="channel-status">配信可</span>
+        </div>
+      </div>
+      <div style="margin-top: 14px;">
+        <span class="tag tag-ng">NG</span> Googleリスティング・Yahoo!リスティングへの<strong>直LP配信は不可</strong>（クッションページ経由なら可）
+      </div>
+    </div>
+  </div>
+
+  <!-- 好調訴求 -->
+  <div class="section" id="appeal">
+    <div class="section-title">好調訴求・推奨コピー</div>
+
+    <div class="appeal-card hot">
+      <span class="appeal-rank">HOT 1</span>
+      <div class="appeal-title">体重減少インパクト訴求（数字で殴る）</div>
+      <div class="appeal-copy">「1ヶ月で -8kg以上」</div>
+      <div class="appeal-copy">「1ヶ月で -10kg !」（「目指せる」を小さく記載）</div>
+      <div class="appeal-note">
+        数字系は最も反応が取れる鉄板訴求。レギュ上「-10kg」まで攻めてOK。「-8kg」がおすすめ推奨値。
+      </div>
+      <div class="appeal-annotation">
+        必須注釈：※24日間の利用者実績の一か月換算 ※効果には個人差があります。
+      </div>
+    </div>
+
+    <div class="appeal-card hot">
+      <span class="appeal-rank">HOT 2</span>
+      <div class="appeal-title">食欲抑制・楽さ訴求</div>
+      <div class="appeal-copy">「始めて1週間、食欲がスーッと消えた」</div>
+      <div class="appeal-copy">「食べたい気持ちが自然と落ち着く」</div>
+      <div class="appeal-note">
+        「我慢しなくていい」系はダイエット疲れ層に刺さる。運動・食事制限との比較で強い。
+      </div>
+      <div class="appeal-annotation">
+        必須注釈：※利用者の感想（検証済みレビュー）。効果には個人差があります。/ ※臨床試験で摂取カロリー約525kcal有意に減少(Jastreboff, Nat Med 2025)
+      </div>
+    </div>
+
+    <div class="appeal-card hot">
+      <span class="appeal-rank">HOT 3</span>
+      <div class="appeal-title">週1回の手軽さ訴求</div>
+      <div class="appeal-copy">「週1回、打つだけ。」</div>
+      <div class="appeal-note">
+        手軽さの極致。「毎日のサプリ」「キツい運動」との対比で使うと効果的。動画冒頭のフックに最適。
+      </div>
+      <div class="appeal-annotation">
+        必須注釈：※週1回の皮下注射。臨床試験では生活習慣改善と併用。効果には個人差があります。
+      </div>
+    </div>
+
+    <div class="appeal-card hot">
+      <span class="appeal-rank">HOT 4</span>
+      <div class="appeal-title">初回価格・縛り無し訴求</div>
+      <div class="appeal-copy">「初回12,000円（税込）/ 送料無料」</div>
+      <div class="appeal-copy">「定期縛りなし。いつでも解約OK」</div>
+      <div class="appeal-note">
+        縛り無しオファーなら「1回だけでもOK」「解約金なし」も使用可能。ただし継続率低下で単価に影響するリスクあり。バランスを見ながら訴求。
+      </div>
+    </div>
+
+    <div class="appeal-card safe">
+      <span class="appeal-rank">推奨 5</span>
+      <div class="appeal-title">科学的エビデンス・権威性訴求</div>
+      <div class="appeal-copy">「約9割が体重減少を達成」</div>
+      <div class="appeal-copy">「FDA承認。ダイエット先進国が認めた実力」</div>
+      <div class="appeal-copy">「GLP-1 x GIPのダブルの力」</div>
+      <div class="appeal-note">
+        記事LP内で信頼性パートに使う。Meta/TikTokの動画CRよりも、記事LP内の中盤〜後半で効果的。
+      </div>
+      <div class="appeal-annotation">
+        必須注釈：※SURMOUNT-1(72週) 85〜91%が5%以上減少(NEJM 2022) / ※FDA(2023年)・EMA・MFDSで肥満治療薬として承認。日本は2型糖尿病治療薬として承認。
+      </div>
+    </div>
+
+    <div class="appeal-card safe">
+      <span class="appeal-rank">推奨 6</span>
+      <div class="appeal-title">脂肪特化・ボディメイク訴求</div>
+      <div class="appeal-copy">「落ちた体重の約75%が脂肪」</div>
+      <div class="appeal-copy">「半数以上が -20%超の体重減少」</div>
+      <div class="appeal-note">
+        「筋肉は落ちない」系の訴求と組み合わせて、ボディメイク意識層に刺さる。男性向けにも有効。
+      </div>
+      <div class="appeal-annotation">
+        必須注釈：※SURMOUNT-1 DXAサブスタディ(Look M, et al. 2025) / ※SURMOUNT-1(72週) 10mg50%、15mg57%が20%以上減少(NEJM 2022)
+      </div>
+    </div>
+
+    <div class="appeal-card safe">
+      <span class="appeal-rank">推奨 7</span>
+      <div class="appeal-title">価格優位性</div>
+      <div class="appeal-copy">「業界最安値級！」</div>
+      <div class="appeal-note">
+        「業界最安値！」は根拠なき最上級表現でNG。「級」をつければOK。1本あたり3,000円の訴求と合わせて。
+      </div>
+    </div>
+  </div>
+
+  <!-- OK/NG表現ガイド -->
+  <div class="section" id="okng">
+    <div class="section-title">OK / NG 表現ガイド（レギュレーション準拠）</div>
+
+    <div class="card">
+      <h3 style="font-size: 14px; margin-bottom: 12px; color: var(--green);">使ってOKな表現</h3>
+      <table class="okng-table">
+        <tr><th style="width:50px">判定</th><th>表現例</th><th>必須注釈</th></tr>
+        <tr><td><span class="tag tag-ok">OK</span></td><td>1ヶ月で -10kg</td><td>※24日間の利用者実績の一か月換算 ※効果には個人差があります</td></tr>
+        <tr><td><span class="tag tag-ok">OK</span></td><td>1ヶ月で -8kg以上</td><td>※24日間の利用者実績の一か月換算 ※効果には個人差があります</td></tr>
+        <tr><td><span class="tag tag-ok">OK</span></td><td>約9割が体重減少を達成</td><td>※SURMOUNT-1(72週) 85〜91%が5%以上減少(NEJM 2022)</td></tr>
+        <tr><td><span class="tag tag-ok">OK</span></td><td>落ちた体重の約75%が脂肪</td><td>※SURMOUNT-1 DXAサブスタディ(Look M, et al. 2025)</td></tr>
+        <tr><td><span class="tag tag-ok">OK</span></td><td>始めて1週間、食欲がスーッと消えた</td><td>※利用者の感想（検証済みレビュー）。効果には個人差があります</td></tr>
+        <tr><td><span class="tag tag-ok">OK</span></td><td>週1回、打つだけ。</td><td>※週1回の皮下注射。臨床試験では生活習慣改善と併用</td></tr>
+        <tr><td><span class="tag tag-ok">OK</span></td><td>FDA承認。ダイエット先進国が認めた実力</td><td>※FDA(2023年)承認。日本は2型糖尿病治療薬として承認</td></tr>
+        <tr><td><span class="tag tag-ok">OK</span></td><td>業界最安値級！</td><td>（「級」必須）</td></tr>
+        <tr><td><span class="tag tag-ok">OK</span></td><td>定期縛りなし / いつでも解約OK / 解約金なし</td><td>（縛り無しオファーのみ使用可）</td></tr>
+        <tr><td><span class="tag tag-ok">OK</span></td><td>初回12,000円（税込） / 初回送料無料</td><td>（「※初回」明記必須）</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size: 14px; margin-bottom: 12px; color: var(--red);">絶対NGな表現</h3>
+      <table class="okng-table">
+        <tr><th style="width:50px">判定</th><th>NG表現</th><th>NG理由</th></tr>
+        <tr><td><span class="tag tag-ng">NG</span></td><td>1ヶ月で -15kg</td><td>口コミ最大-8kg。換算でも-10kgが限界。根拠なし</td></tr>
+        <tr><td><span class="tag tag-ng">NG</span></td><td>誰でも必ず痩せます</td><td>断定表現。景表法違反</td></tr>
+        <tr><td><span class="tag tag-ng">NG</span></td><td>飲むだけで激やせ</td><td>注射剤なので「飲む」が誤り + 誇大表現</td></tr>
+        <tr><td><span class="tag tag-ng">NG</span></td><td>副作用ゼロ！ / 完全に安全</td><td>虚偽表現。薬機法違反</td></tr>
+        <tr><td><span class="tag tag-ng">NG</span></td><td>全額返金保証</td><td>問診未提出でも返金不可。景表法違反</td></tr>
+        <tr><td><span class="tag tag-ng">NG</span></td><td>業界最安値！</td><td>根拠なき最上級表現（「級」なし）。景表法違反</td></tr>
+        <tr><td><span class="tag tag-ng">NG</span></td><td>送料無料（※初回の記載なし）</td><td>2回目以降1,100円発生。誤認誘発</td></tr>
+        <tr><td><span class="tag tag-ng">NG</span></td><td>問診表未提出で自動キャンセル</td><td>事実と異なる（キャンセルにならず、返金も不可）</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size: 14px; margin-bottom: 12px; color: var(--green);">副作用表現ルール</h3>
+      <table class="okng-table">
+        <tr><th style="width:50px">判定</th><th>表現例</th></tr>
+        <tr><td><span class="tag tag-ok">OK</span></td><td>「副作用の多くは軽度・一過性※」（※SURMOUNT-1, NEJM 2022）</td></tr>
+        <tr><td><span class="tag tag-ok">OK</span></td><td>「消化器症状が主で、多くは漸増期に改善※」</td></tr>
+        <tr><td><span class="tag tag-ng">NG</span></td><td>「副作用ゼロ！」「完全に安全」「副作用は一切ありません」</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 参考記事・CR -->
+  <div class="section" id="article">
+    <div class="section-title">参考記事・CR素材</div>
+    <div class="card">
+      <div class="article-box">
+        <div class="article-box-title">参考記事LP</div>
+        <a href="https://enjoy-lifehack.jp/ab/aJVnVjl-eueANXRW_kw" target="_blank" style="color: var(--purple); font-size: 13px;">
+          https://enjoy-lifehack.jp/ab/aJVnVjl-eueANXRW_kw
+        </a>
+        <p style="margin-top: 8px; font-size: 13px;">
+          CVR 4〜5%実績あり。Meta/TikTokで好調の記事LP。<br>
+          構成の参考にして独自記事を作成すること。
+        </p>
+      </div>
+      <div class="article-box">
+        <div class="article-box-title">参考CR素材（クリエイティブフォルダ）</div>
+        <a href="https://drive.google.com/drive/folders/1MbuSO4UAqy3dP22izyylCO0mQe_IR64-?usp=sharing" target="_blank" style="color: var(--purple); font-size: 13px;">
+          Google Drive - CR素材フォルダ
+        </a>
+        <p style="margin-top: 8px; font-size: 13px;">
+          広告主提供の参考クリエイティブ。動画・画像素材を確認して自社CR制作の参考に。
+        </p>
+      </div>
+      <div class="article-box">
+        <div class="article-box-title">レギュレーション（広告表現ガイドライン）</div>
+        <a href="https://docs.google.com/document/d/1jB9_X8noxhsoJ88fRSb6aELjqL11HhUE/edit?tab=t.0" target="_blank" style="color: var(--purple); font-size: 13px;">
+          マンジャロ広告レギュレーション v3.0
+        </a>
+        <p style="margin-top: 8px; font-size: 13px;">
+          数字訴求は「-10kg」まで攻めてOK（注釈必須）。送料・縛り・解約条件の表現に特に注意。
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size: 14px; margin-bottom: 12px;">記事LP制作のポイント（参考記事分析より）</h3>
+      <div class="lp-insight">
+        <div class="lp-insight-title">推奨記事構成</div>
+        <ol style="padding-left: 18px; font-size: 13px; line-height: 2;">
+          <li><strong>フック</strong>：「-8kg」等の数字インパクト or 「食欲が消えた」体験談</li>
+          <li><strong>悩み共感</strong>：運動続かない / 食事制限つらい / リバウンド</li>
+          <li><strong>解決策提示</strong>：GLP-1とは？マンジャロの仕組み</li>
+          <li><strong>エビデンス</strong>：SURMOUNT-1試験の数字 / FDA承認 / 9割が減少</li>
+          <li><strong>口コミ・体験談</strong>：「1週間で食欲が〜」等</li>
+          <li><strong>オファー提示</strong>：初回12,000円 / 縛り無し / 送料無料</li>
+          <li><strong>CTA</strong>：LPへ誘導</li>
+        </ol>
+      </div>
+      <div class="lp-insight">
+        <div class="lp-insight-title">動画CR制作のポイント</div>
+        <ul style="padding-left: 18px; font-size: 13px; line-height: 2;">
+          <li><strong>冒頭3秒</strong>：「1ヶ月で-8kg」or「週1回打つだけ」で止める</li>
+          <li><strong>ビフォーアフター的演出</strong>：体型変化イメージ（実写 or イラスト）</li>
+          <li><strong>他ダイエット法との比較</strong>：運動 / サプリ / 食事制限 vs GLP-1</li>
+          <li><strong>価格訴求</strong>：「1本3,000円から」「縛り無し」を動画終盤で</li>
+          <li><strong>尺</strong>：Meta 15〜30秒 / TikTok 15〜60秒推奨</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- トラッキング・連携 -->
+  <div class="section" id="tracking">
+    <div class="section-title">トラッキング・連携</div>
+    <div class="card">
+      <table>
+        <tr><th style="width:200px">項目</th><th>対応</th></tr>
+        <tr><td>ピクセル共有</td><td><span class="tag tag-ng">不可</span></td></tr>
+        <tr><td>電話番号アップロード</td><td><span class="tag tag-ok">可</span></td></tr>
+        <tr><td>API連携</td><td><span class="tag tag-ok">可</span></td></tr>
+      </table>
+      <div style="margin-top: 12px; font-size: 13px; color: var(--text-light);">
+        ピクセル共有不可のため、<strong>API連携</strong>または<strong>電話番号UL</strong>での最適化を推奨。
+        Metaの場合はCAPI連携、Googleの場合はオフラインCV連携が有効。
+      </div>
+    </div>
+  </div>
+
+  <!-- テスト規定 -->
+  <div class="section">
+    <div class="section-title">テストCV規定</div>
+    <div class="card">
+      <ol style="font-size: 14px; padding-left: 20px; line-height: 2;">
+        <li>氏名を「<strong>テスト　テスト</strong>」に設定して購入</li>
+        <li>購入後、<strong>テスト管理シートに記載</strong>すること</li>
+      </ol>
+      <div style="margin-top: 12px;">
+        <span class="tag tag-warn">注意</span> テスト購入分は否認対象。必ずシートに記載して管理すること。
+      </div>
+    </div>
+  </div>
+
+  <!-- CV導線 -->
+  <div class="section" id="flow">
+    <div class="section-title">CV導線フロー</div>
+    <div class="card">
+      <div class="flow">
+        <div class="flow-step">広告クリック</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step">記事LP<br><small>（推奨）</small></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step">商品LP</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step" style="background:var(--accent);">決済完了<br><small>（成果地点）</small></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step">問診・診察</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step">発送</div>
+      </div>
+      <div style="margin-top: 16px; font-size: 13px; color: var(--text-light); text-align: center;">
+        決済手段：クレジットカード / Amazon Pay / コンビニ払い / 分割払い（最大24回）
+      </div>
+    </div>
+  </div>
+
+  <!-- 収益シミュレーション -->
+  <div class="section" id="sim">
+    <div class="section-title">収益シミュレーション</div>
+    <div class="card">
+      <table class="sim-table">
+        <tr>
+          <th>シナリオ</th>
+          <th>月間CV数</th>
+          <th>目標CPA</th>
+          <th>粗利 / 月</th>
+        </tr>
+        <tr>
+          <td>保守的</td>
+          <td>100件</td>
+          <td>12,000円</td>
+          <td>600,000円</td>
+        </tr>
+        <tr class="highlight">
+          <td>標準</td>
+          <td>300件</td>
+          <td>13,000円</td>
+          <td>1,500,000円</td>
+        </tr>
+        <tr>
+          <td>積極</td>
+          <td>500件</td>
+          <td>14,000円</td>
+          <td>2,000,000円</td>
+        </tr>
+        <tr>
+          <td>上限拡大後</td>
+          <td>1,000件</td>
+          <td>14,500円</td>
+          <td>3,500,000円</td>
+        </tr>
+      </table>
+      <div style="margin-top: 10px; font-size: 11px; color: var(--text-light);">
+        ※粗利 = (成果単価 18,000円 - 目標CPA) x CV数 で算出。広告費・人件費別途。
+      </div>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <div class="bar-label">保守的</div>
+          <div class="bar-track"><div class="bar-fill" style="width:17%; background: var(--green);">60万</div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">標準</div>
+          <div class="bar-track"><div class="bar-fill" style="width:43%; background: var(--blue);">150万</div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">積極</div>
+          <div class="bar-track"><div class="bar-fill" style="width:57%; background: var(--orange);">200万</div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">上限拡大後</div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%; background: var(--accent);">350万</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 市場動向 -->
+  <div class="section" id="market">
+    <div class="section-title">GLP-1市場の動向と見通し</div>
+    <div class="card">
+      <table>
+        <tr><th style="width:160px">観点</th><th>分析</th></tr>
+        <tr>
+          <td><strong>市場トレンド</strong></td>
+          <td>GLP-1ダイエット市場は2024年後半から急拡大。マンジャロ（チルゼパチド）はGIP/GLP-1のデュアル作用で注目度が高く、オゼンピック系と並んで主力。オンライン診療の規制緩和も追い風。</td>
+        </tr>
+        <tr>
+          <td><strong>競合状況</strong></td>
+          <td>オンラインGLP-1クリニックが急増中。差別化ポイントは「初回価格」「マンジャロ指定」「Amazon Pay対応」の利便性。価格競争が激しくなる前にボリューム確保が重要。</td>
+        </tr>
+        <tr>
+          <td><strong>リスク要因</strong></td>
+          <td>厚労省によるオンライン診療ガイドライン強化の可能性。適応外使用への規制強化リスク。媒体側の医療広告審査厳格化（特にMeta/TikTok）。</td>
+        </tr>
+        <tr>
+          <td><strong>成長予測</strong></td>
+          <td>F2基準クリアで上限5,000〜10,000件/月まで拡大可能。初月で品質実績を作り、早期に上限拡大を狙うのが最適戦略。月間1,000件の実績があるため、媒体としての安定感は十分。</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 注意事項 -->
+  <div class="section" id="notice">
+    <div class="notice">
+      <div class="notice-title">配信時の注意事項</div>
+      <ul style="padding-left: 18px; line-height: 2;">
+        <li>Google / Yahoo! リスティング広告は<strong>直LP不可</strong>。必ずクッションページ（記事LP）を経由させること</li>
+        <li>ピクセル共有不可のため、<strong>API連携</strong>または<strong>電話番号UL</strong>で最適化を図ること</li>
+        <li>数字訴求は<strong>-10kgが上限</strong>。必ず注釈をつけること（注釈なしはレギュ違反）</li>
+        <li>「送料無料」は「※初回」の記載必須。2回目以降1,100円発生</li>
+        <li>本オファーは「縛り無し」。3回縛りオファーの表現を混同しないこと</li>
+        <li>テスト購入時は氏名「テスト テスト」+ 管理シート記載を厳守</li>
+        <li>CR素材の事前 or 事後提出を推奨（修正依頼の可能性あり）</li>
+        <li>「お薬の販売」ではなく「定期診察チケットの販売」であることを正しく理解すること</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- フッター -->
+  <div class="footer">
+    EYAN Inc. ｜ 本資料はメディアパートナー向け。第三者への無断共有禁止。<br>
+    レギュレーション Ver.3.0 準拠｜最終更新：2026年5月13日
+  </div>
+</div>
+
+<!-- コメント機能 -->
+<button class="comment-toggle" onclick="toggleComments()" title="メモ">M</button>
+<div class="comment-panel" id="commentPanel">
+  <div class="comment-panel-header">
+    <span>メモ・コメント</span>
+    <button onclick="clearComments()" style="background:none;border:none;color:#fff;cursor:pointer;font-size:11px;">全削除</button>
+  </div>
+  <div class="comment-list" id="commentList"></div>
+  <div class="comment-input-area">
+    <input type="text" id="commentInput" placeholder="メモを入力..." onkeydown="if(event.key==='Enter')addComment()">
+    <button onclick="addComment()">追加</button>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'glp1_case_comments';
+function toggleComments() { document.getElementById('commentPanel').classList.toggle('open'); }
+function loadComments() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; } }
+function saveComments(c) { localStorage.setItem(STORAGE_KEY, JSON.stringify(c)); }
+function renderComments() {
+  const list = document.getElementById('commentList');
+  const comments = loadComments();
+  list.innerHTML = comments.length === 0
+    ? '<div style="text-align:center;color:#999;font-size:12px;padding:20px;">メモはまだありません</div>'
+    : comments.map((c, i) =>
+      '<div class="comment-item">' + c.text.replace(/</g,'&lt;') +
+      '<br><small style="color:#999;">' + c.time + '</small>' +
+      '<button class="del-btn" onclick="deleteComment(' + i + ')">x</button></div>'
+    ).join('');
+}
+function addComment() {
+  const input = document.getElementById('commentInput');
+  const text = input.value.trim();
+  if (!text) return;
+  const comments = loadComments();
+  comments.push({ text: text, time: new Date().toLocaleString('ja-JP') });
+  saveComments(comments);
+  input.value = '';
+  renderComments();
+}
+function deleteComment(i) { const c = loadComments(); c.splice(i, 1); saveComments(c); renderComments(); }
+function clearComments() { if (confirm('全てのメモを削除しますか？')) { saveComments([]); renderComments(); } }
+renderComments();
+
+// スムーススクロール
+document.querySelectorAll('.nav-inner a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+
+</body>
+</html>
